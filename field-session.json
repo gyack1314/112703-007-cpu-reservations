@@ -1,0 +1,126 @@
+{
+  "cpus": {
+    "p0": {
+      "core": "0",
+      "node": "A"
+    },
+    "p1": {
+      "core": "0",
+      "node": "A"
+    },
+    "p2": {
+      "core": "1",
+      "node": "A"
+    },
+    "p3": {
+      "core": "2",
+      "node": "B"
+    },
+    "p4": {
+      "core": "3",
+      "node": "B"
+    }
+  },
+  "jobs": {
+    "render": {
+      "kind": "batch",
+      "cores": 3,
+      "min": 1,
+      "nodes": [
+        "A",
+        "B"
+      ],
+      "move": true
+    },
+    "inspect": {
+      "kind": "interactive",
+      "cores": 2,
+      "isolated": true,
+      "nodes": [
+        "A"
+      ],
+      "window": [
+        5,
+        9
+      ]
+    },
+    "crop": {
+      "kind": "batch",
+      "cores": 2,
+      "min": 1,
+      "nodes": [
+        "B"
+      ],
+      "move": false
+    }
+  },
+  "actions": [
+    [
+      0,
+      "allowed",
+      [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    ],
+    [
+      1,
+      "submit",
+      "render"
+    ],
+    [
+      3,
+      "submit",
+      "inspect"
+    ],
+    [
+      4,
+      "allowed",
+      [
+        "p0",
+        "p1",
+        "p2",
+        "p4"
+      ]
+    ],
+    [
+      5,
+      "delay_applied",
+      "render"
+    ],
+    [
+      6,
+      "submit",
+      "crop"
+    ],
+    [
+      7,
+      "read_kernel",
+      "render"
+    ],
+    [
+      9,
+      "inspect",
+      "inspect"
+    ],
+    [
+      10,
+      "allowed",
+      [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    ],
+    [
+      11,
+      "read_kernel",
+      "crop"
+    ]
+  ]
+}
